@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Army Recruitment Office</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #dceaf3;
+    color: #23364b;
+}
+
+header {
+    background: #183c60;
+    color: white;
+    padding: 16px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.stats {
+    display: flex;
+    gap: 18px;
+    font-weight: bold;
+}
+
+.game {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 12px;
+}
+
+.scene {
+    height: 570px;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid white;
+    border-radius: 14px;
+    background: linear-gradient(
+        #8fc5e8 0%,
+        #d9edfa 45%,
+        #dce1e8 46%,
+        #bfcbd4 100%
+    );
+}
+
+.mountains {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    width: 100%;
+    height: 170px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 115px;
+    color: #829eb9;
+    opacity: .8;
+}
+
+.snow {
+    position: absolute;
+    top: 205px;
+    width: 100%;
+    height: 130px;
+    background: #eaf0f4;
+    border-bottom: 7px solid #aebdc8;
+}
+
+.fence {
+    position: absolute;
+    top: 330px;
+    width: 100%;
+    height: 35px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 35px,
+        #657d88 36px 39px
+    );
+    border-top: 4px solid #657d88;
+    border-bottom: 4px solid #657d88;
+}
+
+.base {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 205px;
+    background: #d4d2c5;
+}
+
+.office {
+    position: absolute;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(430px, 85%);
+    height: 180px;
+    background: #bd9c70;
+    border: 8px solid #a88a61;
+    border-radius: 15px;
+    box-shadow: 0 8px 0 #94764f;
+    text-align: center;
+    padding-top: 15px;
+}
+
+.office h2 {
+    background: #61bde1;
+    color: #173b60;
+    padding: 12px 4px;
+    margin: 0;
+    border-top: 5px solid #315d82;
+    border-bottom: 5px solid #315d82;
+    letter-spacing: 2px;
+    font-size: 21px;
+}
+
+.recruiter {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 260px;
+    text-align: center;
+    z-index: 3;
+}
+
+.face {
+    width: 65px;
+    height: 65px;
+    background: #f2c69d;
+    border-radius: 50%;
+    border: 3px solid #d59f75;
+    font-size: 32px;
+    display: grid;
+    place-items: center;
+    margin: auto;
+}
+
+.hat {
+    background: #204b70;
+    color: white;
+    border-radius: 50% 50% 8% 8%;
+    width: 75px;
+    height: 24px;
+    margin: 0 auto -5px;
+    position: relative;
+    z-index: 2;
+    border-bottom: 5px solid #102d49;
+}
+
+.uniform {
+    width: 90px;
+    height: 80px;
+    margin: -3px auto 0;
+    background: #254f75;
+    border-radius: 20px 20px 5px 5px;
+    color: white;
+    font-size: 23px;
+    padding-top: 12px;
+}
+
+.desk {
+    position: absolute;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(500px, 95%);
+    height: 42px;
+    background: #875d3b;
+    border-radius: 8px;
+    border-bottom: 10px solid #63462e;
+    z-index: 4;
+}
+
+.queue {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+    z-index: 5;
+}
+
+.person {
+    width: 44px;
+    text-align: center;
+    animation: arrive .4s ease;
+}
+
+.person .head {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: auto;
+    background: #e8b58f;
+    border: 2px solid #a9795c;
+}
+
+.person .body {
+    width: 38px;
+    height: 43px;
+    margin: -2px auto 0;
+    border-radius: 12px 12px 4px 4px;
+    background: var(--uniform-color);
+}
+
+.person .legs {
+    font-size: 17px;
+    margin-top: -3px;
+}
+
+.person small {
+    font-size: 9px;
+    font-weight: bold;
+    display: block;
+    margin-top: 3px;
+}
+
+@keyframes arrive {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.controls {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+button {
+    border: none;
+    padding: 13px 19px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #245b86;
+    color: white;
+}
+
+button:hover {
+    background: #397cac;
+}
+
+button.process {
+    background: #27845d;
+}
+
+button.process:hover {
+    background: #36a575;
+}
+
+.status {
+    margin-left: auto;
+    font-weight: bold;
+    color: #315d82;
+}
+
+footer {
+    text-align: center;
+    color: #718394;
+    padding: 15px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🪖 Army Recruitment Office</h1>
+    <div class="stats">
+        <span>👥 Recruits: <span id="count">0</span></span>
+        <span>⭐ Accepted: <span id="accepted">0</span></span>
+    </div>
+</header>
+
+<main class="game">
+
+    <div class="scene">
+
+        <div class="mountains">
+            <span>🏔️</span>
+            <span>🏔️</span>
+            <span>🏔️</span>
+        </div>
+
+        <div class="snow"></div>
+        <div class="fence"></div>
+        <div class="base"></div>
+
+        <div class="recruiter">
+            <div class="hat">⭐</div>
+            <div class="face">😊</div>
+            <div class="uniform">★</div>
+        </div>
+
+        <div class="office">
+            <h2>RECRUITMENT OFFICE</h2>
+            <p>Welcome to the military base!</p>
+            <p>Recruitment Station No. 175</p>
+        </div>
+
+        <div class="desk"></div>
+
+        <div class="queue" id="queue"></div>
+
+    </div>
+
+    <div class="controls">
+        <button onclick="addRecruit()">
+            ➕ Add Recruit
+        </button>
+
+        <button class="process" onclick="processRecruit()">
+            ✓ Process Recruit
+        </button>
+
+        <button onclick="clearQueue()">
+            Clear Queue
+        </button>
+
+        <div class="status" id="status">
+            Waiting for recruits...
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    Army Recruitment Office | Development Version 1.0
+</footer>
+
+<script>
+let recruits = 0;
+let accepted = 0;
+let nextID = 1;
+
+const colors = [
+    "#47b979",
+    "#48a8d8",
+    "#d96b91",
+    "#d9a64c",
+    "#8c80c9",
+    "#6caa8d"
+];
+
+function updateStats() {
+    document.getElementById("count").textContent = recruits;
+    document.getElementById("accepted").textContent = accepted;
+}
+
+function addRecruit() {
+    if (recruits >= 15) {
+        document.getElementById("status").textContent =
+            "Queue is full!";
+        return;
+    }
+
+    const id = nextID++;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    const person = document.createElement("div");
+    person.className = "person";
+    person.style.setProperty("--uniform-color", color);
+
+    person.innerHTML = `
+        <div class="head">🙂</div>
+        <div class="body"></div>
+        <div class="legs">👢</div>
+        <small>Recruit #${id}</small>
+    `;
+
+    person.dataset.id = id;
+
+    document.getElementById("queue").appendChild(person);
+
+    recruits++;
+    updateStats();
+
+    document.getElementById("status").textContent =
+        "Recruit #" + id + " joined the queue!";
+}
+
+function processRecruit() {
+    const queue = document.getElementById("queue");
+
+    if (recruits === 0) {
+        document.getElementById("status").textContent =
+            "No recruits waiting!";
+        return;
+    }
+
+    const first = queue.firstElementChild;
+    const id = first.dataset.id;
+
+    first.remove();
+
+    recruits--;
+    accepted++;
+
+    updateStats();
+
+    document.getElementById("status").textContent =
+        "Recruit #" + id + " has been accepted!";
+}
+
+function clearQueue() {
+    document.getElementById("queue").innerHTML = "";
+
+    recruits = 0;
+    updateStats();
+
+    document.getElementById("status").textContent =
+        "Queue cleared!";
+}
+</script>
+
+</body>
+</html>
